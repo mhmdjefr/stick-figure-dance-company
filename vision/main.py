@@ -88,6 +88,8 @@ def make_preview(frame, masks):
 cap = cv2.VideoCapture(0)
 start = time.monotonic()
 frame_no = 0
+fps_frames = 0
+fps_start = time.monotonic()
 print("Running. Press Ctrl+C to stop.")
 
 try:
@@ -115,6 +117,12 @@ try:
             client.send_message("/pose", data)
 
         frame_no += 1
+        fps_frames += 1
+        now = time.monotonic()
+        if now - fps_start >= 1.0:
+            print(f"vision FPS: {fps_frames / (now - fps_start):.1f} | people: {len(people)}")
+            fps_frames = 0
+            fps_start = now
         if frame_no % PREVIEW_EVERY == 0:
             jpg = make_preview(frame, result.segmentation_masks if SEND_MASK else None)
             if jpg is not None and len(jpg) <= MAX_JPEG_BYTES:

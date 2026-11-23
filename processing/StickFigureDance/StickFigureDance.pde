@@ -123,6 +123,8 @@ void drawFloor() {
 void drawHud(int people) {
   fill(150);
   noStroke();
+  textAlign(RIGHT, BASELINE);
+  text("FPS: " + nf(frameRate, 0, 1), width - 10, 20);
   textAlign(LEFT, BASELINE);
   text("C: clone mode | S: screenshot | D: clone delay (" + (delayOn ? "on" : "off") + ") | SPACE: play/pause music | people: " + people, 10, 20);
 
