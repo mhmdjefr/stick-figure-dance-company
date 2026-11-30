@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 processing/**/out/
 processing/StickFigureDance/data/*.mp3
+assets/shot-*.png
